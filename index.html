@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ТехноСервіс Про — Комп'ютерна та офісна техніка</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .hero-bg {
+      background: radial-gradient(circle at 20% 20%, rgba(37, 99, 235, 0.14), transparent 45%),
+                  radial-gradient(circle at 80% 30%, rgba(14, 165, 233, 0.14), transparent 40%),
+                  #0f172a;
+    }
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">
+          T
+        </div>
+        <div class="leading-tight">
+          <div class="font-bold text-slate-900 text-base">ТехноСервіс Про</div>
+          <div class="text-[11px] text-slate-500" data-i18n="brandSubtitle">Продаж • Ремонт • Trade-in</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="#catalog" class="hover:text-blue-600 transition" data-i18n="navCatalog">Каталог</a>
+        <a href="#services" class="hover:text-blue-600 transition" data-i18n="navServices">Послуги та ремонт</a>
+        <a href="#tradein" class="hover:text-blue-600 transition" data-i18n="navTradein">Викуп / Trade-in</a>
+        <a href="#status" class="hover:text-blue-600 transition" data-i18n="navStatus">Статус ремонту</a>
+        <a href="#contacts" class="hover:text-blue-600 transition" data-i18n="navContacts">Контакти</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Language switcher -->
+        <div class="inline-flex rounded-lg border border-slate-200 p-0.5 bg-slate-100 text-xs font-semibold">
+          <button id="lang-ua" onclick="setLanguage('ua')" class="px-2.5 py-1 rounded-md transition bg-white text-slate-900 shadow-sm">UA</button>
+          <button id="lang-en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-md transition text-slate-500 hover:text-slate-900">EN</button>
+        </div>
+
+        <button onclick="openRequestModal('general')" class="hidden sm:inline-flex items-center px-3.5 py-2 rounded-lg text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 transition" data-i18n="btnLeaveRequest">
+          Залишити заявку
+        </button>
+
+        <button onclick="toggleCart(true)" class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-semibold bg-blue-600 text-white hover:bg-blue-700 transition">
+          <span>🛒</span>
+          <span class="hidden sm:inline" data-i18n="btnCart">Кошик</span>
+          <span id="cart-count" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-bold bg-white text-blue-700 rounded-full">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="top" class="hero-bg text-white py-16 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-sky-200" data-i18n="heroBadge">
+          ✓ Гарантія до 24 міс. • Швидка діагностика • Київ та вся Україна
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight" data-i18n="heroTitle">
+          Продаж, перепродаж, ремонт та обслуговування комп'ютерної й офісної техніки
+        </h1>
+        <p class="text-slate-300 text-base sm:text-lg max-w-2xl" data-i18n="heroSubtitle">
+          Нові та перевірені Б/В ноутбуки, ПК, монітори й БФП. Професійний ремонт, чистка, апгрейд та вигідний викуп (Trade-in) з оплатою в гривнях.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="#catalog" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 font-semibold text-sm sm:text-base transition shadow-lg shadow-blue-900/40" data-i18n="heroCtaCatalog">
+            Перейти до каталогу
+          </a>
+          <button onclick="openRequestModal('repair')" class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 font-semibold text-sm sm:text-base transition" data-i18n="heroCtaRepair">
+            Замовити ремонт
+          </button>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl p-6 space-y-4">
+          <div class="text-sm font-semibold text-sky-300 uppercase tracking-wider" data-i18n="heroStatsTitle">Чому обирають нас</div>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="bg-slate-900/60 rounded-xl p-4 border border-white/10">
+              <div class="text-2xl sm:text-3xl font-extrabold">2 500+</div>
+              <div class="text-xs text-slate-300 mt-1" data-i18n="stat1">Одиниць техніки продано</div>
+            </div>
+            <div class="bg-slate-900/60 rounded-xl p-4 border border-white/10">
+              <div class="text-2xl sm:text-3xl font-extrabold">1–2 дні</div>
+              <div class="text-xs text-slate-300 mt-1" data-i18n="stat2">Середній термін ремонту</div>
+            </div>
+            <div class="bg-slate-900/60 rounded-xl p-4 border border-white/10">
+              <div class="text-2xl sm:text-3xl font-extrabold">12 міс.</div>
+              <div class="text-xs text-slate-300 mt-1" data-i18n="stat3">Гарантія на Б/В та сервіс</div>
+            </div>
+            <div class="bg-slate-900/60 rounded-xl p-4 border border-white/10">
+              <div class="text-2xl sm:text-3xl font-extrabold">до 75%</div>
+              <div class="text-xs text-slate-300 mt-1" data-i18n="stat4">Оцінка за Trade-in</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catalog -->
+  <section id="catalog" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900" data-i18n="catalogTitle">Каталог техніки</h2>
+        <p class="text-slate-600 mt-1" data-i18n="catalogSubtitle">Нова, відновлена та перевірена Б/В техніка з гарантією. Усі ціни в гривнях (₴).</p>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <input id="search-input" type="text" oninput="renderCatalog()" data-i18n-placeholder="searchPlaceholder" placeholder="Пошук за назвою або моделлю..." class="px-4 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 min-w-[240px]" />
+        <select id="condition-filter" onchange="renderCatalog()" class="px-4 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <option value="all" data-i18n="condAll">Будь-який стан</option>
+          <option value="new" data-i18n="condNew">Новий</option>
+          <option value="refurbished" data-i18n="condRefurb">Відновлений</option>
+          <option value="used" data-i18n="condUsed">Б/В</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Category pills -->
+    <div id="category-tabs" class="flex flex-wrap gap-2 mb-8"></div>
+
+    <!-- Product grid -->
+    <div id="catalog-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="py-16 bg-white border-y border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-10">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900" data-i18n="servicesTitle">Послуги, ремонт та обслуговування</h2>
+        <p class="text-slate-600 mt-2" data-i18n="servicesSubtitle">Працюємо з приватними клієнтами та офісами. Безкоштовна первинна діагностика при подальшому ремонті.</p>
+      </div>
+      <div id="services-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- Trade-in Calculator -->
+  <section id="tradein" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-10 grid lg:grid-cols-12 gap-8 items-center shadow-xl">
+      <div class="lg:col-span-5 space-y-4">
+        <span class="inline-block px-3 py-1 rounded-full bg-blue-500/20 text-sky-300 text-xs font-semibold" data-i18n="tradeinBadge">Швидка онлайн-оцінка</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold" data-i18n="tradeinTitle">Калькулятор викупу / Trade-in</h2>
+        <p class="text-slate-300 text-sm sm:text-base" data-i18n="tradeinDesc">
+          Здайте старий ноутбук, ПК, монітор або офісну техніку — отримайте гроші одразу або знижку на покупку іншої моделі в нашому магазині.
+        </p>
+        <div class="bg-white/10 border border-white/15 rounded-2xl p-5 mt-4">
+          <div class="text-xs text-slate-300" data-i18n="tradeinEstimateLabel">Орієнтовна сума викупу:</div>
+          <div id="tradein-result" class="text-3xl sm:text-4xl font-extrabold text-sky-300 mt-1">0 ₴</div>
+          <div class="text-[11px] text-slate-400 mt-1" data-i18n="tradeinDisclaimer">Остаточна ціна залежить від стану пристрою після огляду інженером.</div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 bg-white text-slate-900 rounded-2xl p-6 space-y-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1.5" data-i18n="tradeinTypeLabel">Тип пристрою</label>
+            <select id="ti-type" onchange="calcTradeIn()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-blue-500 outline-none">
+              <option value="laptop" data-i18n="tiLaptop">Ноутбук</option>
+              <option value="pc" data-i18n="tiPc">Системний блок / ПК</option>
+              <option value="monitor" data-i18n="tiMonitor">Монітор</option>
+              <option value="printer" data-i18n="tiPrinter">Принтер / БФП</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1.5" data-i18n="tradeinAgeLabel">Вік техніки</label>
+            <select id="ti-age" onchange="calcTradeIn()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-blue-500 outline-none">
+              <option value="1" data-i18n="tiAge1">До 1 року</option>
+              <option value="0.78" selected data-i18n="tiAge2">1–3 роки</option>
+              <option value="0.55" data-i18n="tiAge3">3–5 років</option>
+              <option value="0.35" data-i18n="tiAge4">Понад 5 років</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1.5" data-i18n="tradeinCondLabel">Технічний та зовнішній стан</label>
+            <select id="ti-cond" onchange="calcTradeIn()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-blue-500 outline-none">
+              <option value="1" data-i18n="tiCond1">Ідеальний (як новий)</option>
+              <option value="0.82" selected data-i18n="tiCond2">Добрий (легкі сліди використання)</option>
+              <option value="0.6" data-i18n="tiCond3">Задовільний (потертості / зношена батарея)</option>
+              <option value="0.35" data-i18n="tiCond4">Потребує ремонту / не вмикається</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1.5" data-i18n="tradeinSetLabel">Комплектація</label>
+            <select id="ti-set" onchange="calcTradeIn()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-blue-500 outline-none">
+              <option value="1" data-i18n="tiSet1">Повний комплект (коробка, зарядка)</option>
+              <option value="0.9" selected data-i18n="tiSet2">Лише пристрій та блок живлення</option>
+              <option value="0.78" data-i18n="tiSet3">Без зарядного / аксесуарів</option>
+            </select>
+          </div>
+        </div>
+        <button onclick="openRequestModal('tradein')" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition" data-i18n="tradeinBtn">
+          Оформити заявку на викуп або Trade-in
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Repair Status -->
+  <section id="status" class="py-16 bg-white border-y border-slate-200">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900" data-i18n="statusTitle">Перевірка статусу ремонту</h2>
+      <p class="text-slate-600 mt-2 text-sm sm:text-base" data-i18n="statusSubtitle">
+        Введіть номер квитанції (наприклад, <span class="font-mono font-semibold text-slate-900">TR-1024</span> або <span class="font-mono font-semibold text-slate-900">TR-1025</span>).
+      </p>
+      <form onsubmit="checkRepairStatus(event)" class="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
+        <input id="status-input" type="text" data-i18n-placeholder="statusPlaceholder" placeholder="Наприклад: TR-1024" class="px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 sm:w-80 uppercase" />
+        <button type="submit" class="px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition" data-i18n="statusBtn">
+          Перевірити
+        </button>
+      </form>
+      <div id="status-result" class="mt-6 text-left hidden"></div>
+    </div>
+  </section>
+
+  <!-- Contacts & Footer -->
+  <footer id="contacts" class="bg-slate-950 text-slate-300 py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-8">
+      <div class="space-y-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center font-extrabold">T</div>
+          <span class="font-bold text-white text-lg">ТехноСервіс Про</span>
+        </div>
+        <p class="text-sm text-slate-400" data-i18n="footerDesc">
+          Надійний партнер з продажу, перепродажу, ремонту та абонентського обслуговування комп'ютерної й офісної техніки.
+        </p>
+      </div>
+      <div class="space-y-2 text-sm">
+        <div class="font-semibold text-white mb-3" data-i18n="footerContactsTitle">Контакти</div>
+        <div data-i18n="footerAddress">📍 м. Київ, вул. Івана Франка, 18 (офіс / сервіс)</div>
+        <div>📞 +38 (067) 555-01-42</div>
+        <div>✉️ info@technoservice-pro.ua</div>
+        <div data-i18n="footerHours">🕒 Пн–Сб: 09:00–19:00, Нд: вихідний</div>
+      </div>
+      <div class="space-y-3 text-sm">
+        <div class="font-semibold text-white mb-3" data-i18n="footerActionsTitle">Швидка заявка</div>
+        <p class="text-slate-400" data-i18n="footerActionsDesc">Потрібен підбір техніки для офісу або терміновий ремонт? Залиште контакти — передзвонимо за 10 хвилин.</p>
+        <button onclick="openRequestModal('general')" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold transition" data-i18n="btnLeaveRequest">
+          Залишити заявку
+        </button>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 pt-6 border-t border-slate-800 text-xs text-slate-500 flex flex-col sm:flex-row justify-between gap-2">
+      <span>© 2026 ТехноСервіс Про</span>
+      <span data-i18n="footerCurrency">Усі ціни вказані в українських гривнях (₴)</span>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-slate-900/50 backdrop-blur-sm" onclick="toggleCart(false)"></div>
+    <div class="absolute right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl flex flex-col">
+      <div class="p-5 border-b border-slate-200 flex items-center justify-between">
+        <h3 class="font-bold text-lg text-slate-900" data-i18n="cartTitle">Кошик замовлення</h3>
+        <button onclick="toggleCart(false)" class="p-2 rounded-lg hover:bg-slate-100 text-slate-500">✕</button>
+      </div>
+      <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+      <div class="p-5 border-t border-slate-200 space-y-4 bg-slate-50">
+        <div class="flex items-center justify-between text-base font-bold text-slate-900">
+          <span data-i18n="cartTotal">Разом:</span>
+          <span id="cart-total">0 ₴</span>
+        </div>
+        <button onclick="checkoutCart()" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold transition" data-i18n="cartCheckout">
+          Оформити замовлення
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Request Modal -->
+  <div id="request-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" onclick="closeRequestModal()"></div>
+    <div class="relative bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="modal-title" class="font-bold text-lg text-slate-900">Залишити заявку</h3>
+        <button onclick="closeRequestModal()" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">✕</button>
+      </div>
+      <form onsubmit="submitRequestForm(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="formName">Ваше ім'я</label>
+          <input id="req-name" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="formPhone">Телефон або Telegram</label>
+          <input id="req-phone" type="text" required placeholder="+38 (0__) ___-__-__" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="formComment">Коментар / опис техніки</label>
+          <textarea id="req-comment" rows="3" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-500 outline-none"></textarea>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition" data-i18n="formSubmit">
+          Відправити заявку
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-xl bg-slate-900 text-white text-sm font-medium shadow-xl"></div>
+
+  <script>
+    const i18n = {
+      ua: {
+        brandSubtitle: "Продаж • Ремонт • Trade-in",
+        navCatalog: "Каталог",
+        navServices: "Послуги та ремонт",
+        navTradein: "Викуп / Trade-in",
+        navStatus: "Статус ремонту",
+        navContacts: "Контакти",
+        btnLeaveRequest: "Залишити заявку",
+        btnCart: "Кошик",
+        heroBadge: "✓ Гарантія до 24 міс. • Швидка діагностика • Київ та вся Україна",
+        heroTitle: "Продаж, перепродаж, ремонт та обслуговування комп'ютерної й офісної техніки",
+        heroSubtitle: "Нові та перевірені Б/В ноутбуки, ПК, монітори й БФП. Професійний ремонт, чистка, апгрейд та вигідний викуп (Trade-in) з оплатою в гривнях.",
+        heroCtaCatalog: "Перейти до каталогу",
+        heroCtaRepair: "Замовити ремонт",
+        heroStatsTitle: "Чому обирають нас",
+        stat1: "Одиниць техніки продано",
+        stat2: "Середній термін ремонту",
+        stat3: "Гарантія на Б/В та сервіс",
+        stat4: "Оцінка за Trade-in",
+        catalogTitle: "Каталог техніки",
+        catalogSubtitle: "Нова, відновлена та перевірена Б/В техніка з гарантією. Усі ціни в гривнях (₴).",
+        searchPlaceholder: "Пошук за назвою або моделлю...",
+        condAll: "Будь-який стан",
+        condNew: "Новий",
+        condRefurb: "Відновлений",
+        condUsed: "Б/В",
+        addToCart: "У кошик",
+        warranty: "Гарантія",
+        months: "міс.",
+        noProducts: "За вашим запитом товарів не знайдено.",
+        servicesTitle: "Послуги, ремонт та обслуговування",
+        servicesSubtitle: "Працюємо з приватними клієнтами та офісами. Безкоштовна первинна діагностика при подальшому ремонті.",
+        orderService: "Замовити послугу",
+        fromPrice: "від",
+        tradeinBadge: "Швидка онлайн-оцінка",
+        tradeinTitle: "Калькулятор викупу / Trade-in",
+        tradeinDesc: "Здайте старий ноутбук, ПК, монітор або офісну техніку — отримайте гроші одразу або знижку на покупку іншої моделі в нашому магазині.",
+        tradeinEstimateLabel: "Орієнтовна сума викупу:",
+        tradeinDisclaimer: "Остаточна ціна залежить від стану пристрою після огляду інженером.",
+        tradeinTypeLabel: "Тип пристрою",
+        tiLaptop: "Ноутбук",
+        tiPc: "Системний блок / ПК",
+        tiMonitor: "Монітор",
+        tiPrinter: "Принтер / БФП",
+        tradeinAgeLabel: "Вік техніки",
+        tiAge1: "До 1 року",
+        tiAge2: "1–3 роки",
+        tiAge3: "3–5 років",
+        tiAge4: "Понад 5 років",
+        tradeinCondLabel: "Технічний та зовнішній стан",
+        tiCond1: "Ідеальний (як новий)",
+        tiCond2: "Добрий (легкі сліди використання)",
+        tiCond3: "Задовільний (потертості / зношена батарея)",
+        tiCond4: "Потребує ремонту / не вмикається",
+        tradeinSetLabel: "Комплектація",
+        tiSet1: "Повний комплект (коробка, зарядка)",
+        tiSet2: "Лише пристрій та блок живлення",
+        tiSet3: "Без зарядного / аксесуарів",
+        tradeinBtn: "Оформити заявку на викуп або Trade-in",
+        statusTitle: "Перевірка статусу ремонту",
+        statusSubtitle: 'Введіть номер квитанції (наприклад, <span class="font-mono font-semibold text-slate-900">TR-1024</span> або <span class="font-mono font-semibold text-slate-900">TR-1025</span>).',
+        statusPlaceholder: "Наприклад: TR-1024",
+        statusBtn: "Перевірити",
+        statusNotFound: "Замовлення з таким номером не знайдено. Перевірте правильність коду.",
+        statusDevice: "Пристрій:",
+        statusCurrent: "Статус:",
+        statusPrice: "До сплати:",
+        footerDesc: "Надійний партнер з продажу, перепродажу, ремонту та абонентського обслуговування комп'ютерної й офісної техніки.",
+        footerContactsTitle: "Контакти",
+        footerAddress: "📍 м. Київ, вул. Івана Франка, 18 (офіс / сервіс)",
+        footerHours: "🕒 Пн–Сб: 09:00–19:00, Нд: вихідний",
+        footerActionsTitle: "Швидка заявка",
+        footerActionsDesc: "Потрібен підбір техніки для офісу або терміновий ремонт? Залиште контакти — передзвонимо за 10 хвилин.",
+        footerCurrency: "Усі ціни вказані в українських гривнях (₴)",
+        cartTitle: "Кошик замовлення",
+        cartEmpty: "Ваш кошик порожній.",
+        cartTotal: "Разом:",
+        cartCheckout: "Оформити замовлення",
+        cartAdded: "Товар додано до кошика!",
+        formName: "Ваше ім'я",
+        formPhone: "Телефон або Telegram",
+        formComment: "Коментар / опис техніки",
+        formSubmit: "Відправити заявку",
+        modalGeneral: "Залишити заявку",
+        modalRepair: "Заявка на ремонт",
+        modalTradein: "Заявка на викуп / Trade-in",
+        modalService: "Замовлення послуги",
+        modalCheckout: "Оформлення замовлення",
+        toastSent: "Дякуємо! Заявку прийнято, ми скоро зв'яжемося з вами."
+      },
+      en: {
+        brandSubtitle: "Sales • Repair • Trade-in",
+        navCatalog: "Catalog",
+        navServices: "Services & Repair",
+        navTradein: "Buyback / Trade-in",
+        navStatus: "Repair Status",
+        navContacts: "Contacts",
+        btnLeaveRequest: "Leave a Request",
+        btnCart: "Cart",
+        heroBadge: "✓ Warranty up to 24 mos. • Fast diagnostics • Kyiv & all Ukraine",
+        heroTitle: "Sales, resale, repair & maintenance of computer and office equipment",
+        heroSubtitle: "New and inspected used laptops, PCs, monitors, and MFPs. Professional repair, cleaning, upgrades, and profitable Trade-in priced in UAH.",
+        heroCtaCatalog: "Browse Catalog",
+        heroCtaRepair: "Book a Repair",
+        heroStatsTitle: "Why Choose Us",
+        stat1: "Devices sold",
+        stat2: "Average repair time",
+        stat3: "Warranty on used & service",
+        stat4: "Trade-in valuation",
+        catalogTitle: "Equipment Catalog",
+        catalogSubtitle: "New, refurbished, and tested used equipment with warranty. All prices in UAH (₴).",
+        searchPlaceholder: "Search by name or model...",
+        condAll: "Any condition",
+        condNew: "New",
+        condRefurb: "Refurbished",
+        condUsed: "Used",
+        addToCart: "Add to cart",
+        warranty: "Warranty",
+        months: "mos.",
+        noProducts: "No products match your search.",
+        servicesTitle: "Services, Repair & Maintenance",
+        servicesSubtitle: "Serving individuals and offices. Free initial diagnostics with repair.",
+        orderService: "Order service",
+        fromPrice: "from",
+        tradeinBadge: "Instant Online Estimate",
+        tradeinTitle: "Buyback / Trade-in Calculator",
+        tradeinDesc: "Trade in your old laptop, PC, monitor, or office equipment for instant cash or a discount on your next device.",
+        tradeinEstimateLabel: "Estimated buyback value:",
+        tradeinDisclaimer: "Final price is confirmed after inspection by our engineer.",
+        tradeinTypeLabel: "Device type",
+        tiLaptop: "Laptop",
+        tiPc: "Desktop PC",
+        tiMonitor: "Monitor",
+        tiPrinter: "Printer / MFP",
+        tradeinAgeLabel: "Device age",
+        tiAge1: "Under 1 year",
+        tiAge2: "1–3 years",
+        tiAge3: "3–5 years",
+        tiAge4: "Over 5 years",
+        tradeinCondLabel: "Technical & cosmetic condition",
+        tiCond1: "Excellent (like new)",
+        tiCond2: "Good (light signs of use)",
+        tiCond3: "Fair (scuffs / worn battery)",
+        tiCond4: "Needs repair / won't power on",
+        tradeinSetLabel: "Completeness",
+        tiSet1: "Full set (box, charger)",
+        tiSet2: "Device & power adapter only",
+        tiSet3: "No charger / accessories",
+        tradeinBtn: "Submit Buyback / Trade-in Request",
+        statusTitle: "Check Repair Status",
+        statusSubtitle: 'Enter your receipt ID (e.g., <span class="font-mono font-semibold text-slate-900">TR-1024</span> or <span class="font-mono font-semibold text-slate-900">TR-1025</span>).',
+        statusPlaceholder: "Example: TR-1024",
+        statusBtn: "Check",
+        statusNotFound: "Order not found. Please check the receipt number.",
+        statusDevice: "Device:",
+        statusCurrent: "Status:",
+        statusPrice: "Amount due:",
+        footerDesc: "Your trusted partner for sales, resale, repair, and contract maintenance of computer and office equipment.",
+        footerContactsTitle: "Contacts",
+        footerAddress: "📍 18 Ivana Franka St, Kyiv (office / service)",
+        footerHours: "🕒 Mon–Sat: 09:00–19:00, Sun: closed",
+        footerActionsTitle: "Quick Request",
+        footerActionsDesc: "Need office equipment selection or urgent repair? Leave your contacts and we will call back within 10 minutes.",
+        footerCurrency: "All prices are listed in Ukrainian hryvnia (₴)",
+        cartTitle: "Shopping Cart",
+        cartEmpty: "Your cart is empty.",
+        cartTotal: "Total:",
+        cartCheckout: "Proceed to Checkout",
+        cartAdded: "Added to cart!",
+        formName: "Your name",
+        formPhone: "Phone or Telegram",
+        formComment: "Comment / device details",
+        formSubmit: "Submit Request",
+        modalGeneral: "Leave a Request",
+        modalRepair: "Repair Request",
+        modalTradein: "Buyback / Trade-in Request",
+        modalService: "Service Order",
+        modalCheckout: "Checkout",
+        toastSent: "Thank you! Your request has been received. We will contact you shortly."
+      }
+    };
+
+    const categories = [
+      { id: 'all', ua: 'Усі категорії', en: 'All' },
+      { id: 'laptops', ua: 'Ноутбуки', en: 'Laptops' },
+      { id: 'pcs', ua: 'ПК та робочі станції', en: 'Desktop PCs' },
+      { id: 'monitors', ua: 'Монітори', en: 'Monitors' },
+      { id: 'office', ua: 'Принтери та БФП', en: 'Printers & MFPs' },
+      { id: 'parts', ua: 'Комплектуючі', en: 'Components' }
+    ];
+
+    const products = [
+      {
+        id: 1, category: 'laptops', condition: 'used', price: 18500, warranty: 12, icon: '💻',
+        name: { ua: 'Lenovo ThinkPad T14 Gen 1', en: 'Lenovo ThinkPad T14 Gen 1' },
+        specs: { ua: 'Intel i5-10310U • 16GB RAM • 512GB NVMe SSD • 14" FHD IPS', en: 'Intel i5-10310U • 16GB RAM • 512GB NVMe SSD • 14" FHD IPS' }
+      },
+      {
+        id: 2, category: 'laptops', condition: 'new', price: 32900, warranty: 24, icon: '💻',
+        name: { ua: 'ASUS ExpertBook B1', en: 'ASUS ExpertBook B1' },
+        specs: { ua: 'Intel i5-1335U • 16GB RAM • 512GB SSD • 15.6" FHD', en: 'Intel i5-1335U • 16GB RAM • 512GB SSD • 15.6" FHD' }
+      },
+      {
+        id: 3, category: 'pcs', condition: 'refurbished', price: 14200, warranty: 12, icon: '🖥️',
+        name: { ua: 'Dell OptiPlex 7080 SFF', en: 'Dell OptiPlex 7080 SFF' },
+        specs: { ua: 'Intel i5-10500 • 16GB DDR4 • 512GB SSD • Wi-Fi', en: 'Intel i5-10500 • 16GB DDR4 • 512GB SSD • Wi-Fi' }
+      },
+      {
+        id: 4, category: 'monitors', condition: 'used', price: 7800, warranty: 6, icon: '🖵',
+        name: { ua: 'Dell UltraSharp U2422H', en: 'Dell UltraSharp U2422H' },
+        specs: { ua: '23.8" IPS • Full HD • USB-C Hub • Регулювання висоти', en: '23.8" IPS • Full HD • USB-C Hub • Height Adjustable' }
+      },
+      {
+        id: 5, category: 'office', condition: 'refurbished', price: 11500, warranty: 12, icon: '🖨️',
+        name: { ua: 'HP LaserJet Pro MFP M428fdw', en: 'HP LaserJet Pro MFP M428fdw' },
+        specs: { ua: 'Лазерне БФП • Дуплекс • Wi-Fi • Новий картридж у комплекті', en: 'Laser MFP • Duplex • Wi-Fi • New toner included' }
+      },
+      {
+        id: 6, category: 'parts', condition: 'new', price: 2450, warranty: 36, icon: '⚡',
+        name: { ua: 'SSD NVMe Kingston NV3 1TB', en: 'Kingston NV3 1TB NVMe SSD' },
+        specs: { ua: 'PCIe 4.0 x4 • M.2 2280 • До 6000 МБ/с', en: 'PCIe 4.0 x4 • M.2 2280 • Up to 6000 MB/s' }
+      }
+    ];
+
+    const services = [
+      {
+        price: 900, icon: '❄️',
+        title: { ua: 'Чистка та заміна термопасти', en: 'Cleaning & Thermal Paste' },
+        desc: { ua: 'Профілактика системи охолодження ноутбука або ПК, термопрокладки.', en: 'Cooling system maintenance for laptops/PCs, thermal pads.' }
+      },
+      {
+        price: 600, icon: '💿',
+        title: { ua: 'Встановлення Windows та ПЗ', en: 'Windows & Software Setup' },
+        desc: { ua: 'Чисте встановлення ОС, драйверів, офісного пакета та перенесення даних.', en: 'Clean OS installation, drivers, office suite, and data migration.' }
+      },
+      {
+        price: 1200, icon: '🔧',
+        title: { ua: 'Ремонт ноутбуків і материнських плат', en: 'Laptop & Motherboard Repair' },
+        desc: { ua: 'Заміна матриць, клавіатур, роз’ємів, пайка ланцюгів живлення.', en: 'Screen/keyboard replacement, DC jack, power circuit soldering.' }
+      },
+      {
+        price: 450, icon: '🖨️',
+        title: { ua: 'Обслуговування принтерів та БФП', en: 'Printer & MFP Maintenance' },
+        desc: { ua: 'Заправка картриджів, заміна роликів захоплення, усунення застрягань.', en: 'Toner refilling, pickup roller replacement, jam fixes.' }
+      },
+      {
+        price: 800, icon: '🚀',
+        title: { ua: 'Апгрейд та збірка ПК', en: 'PC Upgrades & Custom Builds' },
+        desc: { ua: 'Підбір комплектуючих, встановлення SSD/RAM, тестування під навантаженням.', en: 'Component selection, SSD/RAM upgrades, stress testing.' }
+      },
+      {
+        price: 3500, icon: '🏢',
+        title: { ua: 'IT-обслуговування офісів', en: 'Office IT Support' },
+        desc: { ua: 'Абонентська підтримка, налаштування мережі, Wi-Fi та резервного копіювання.', en: 'Retainer IT support, networking, Wi-Fi, and backups.' }
+      }
+    ];
+
+    const repairOrders = {
+      'TR-1024': {
+        device: { ua: 'Ноутбук HP ProBook 450 G8', en: 'Laptop HP ProBook 450 G8' },
+        status: { ua: 'Готово до видачі', en: 'Ready for pickup' },
+        badge: 'bg-emerald-100 text-emerald-700',
+        price: 2400
+      },
+      'TR-1025': {
+        device: { ua: 'БФП Canon i-SENSYS MF3010', en: 'MFP Canon i-SENSYS MF3010' },
+        status: { ua: 'В роботі (очікування запчастини)', en: 'In progress (awaiting part)' },
+        badge: 'bg-amber-100 text-amber-800',
+        price: 1150
+      }
+    };
+
+    let currentLang = localStorage.getItem('ts_lang') || 'ua';
+    let currentCategory = 'all';
+    let cart = JSON.parse(localStorage.getItem('ts_cart') || '[]');
+
+    function formatUAH(val) {
+      return Number(val).toLocaleString('uk-UA') + ' ₴';
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem('ts_lang', lang);
+      document.documentElement.lang = lang === 'ua' ? 'uk' : 'en';
+
+      document.getElementById('lang-ua').className = lang === 'ua'
+        ? 'px-2.5 py-1 rounded-md transition bg-white text-slate-900 shadow-sm'
+        : 'px-2.5 py-1 rounded-md transition text-slate-500 hover:text-slate-900';
+      document.getElementById('lang-en').className = lang === 'en'
+        ? 'px-2.5 py-1 rounded-md transition bg-white text-slate-900 shadow-sm'
+        : 'px-2.5 py-1 rounded-md transition text-slate-500 hover:text-slate-900';
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[lang][key] !== undefined) el.innerHTML = i18n[lang][key];
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (i18n[lang][key] !== undefined) el.placeholder = i18n[lang][key];
+      });
+
+      renderCategories();
+      renderCatalog();
+      renderServices();
+      renderCart();
+      calcTradeIn();
+    }
+
+    function renderCategories() {
+      const container = document.getElementById('category-tabs');
+      container.innerHTML = categories.map(cat => {
+        const active = cat.id === currentCategory;
+        return `<button onclick="selectCategory('${cat.id}')" class="px-4 py-2 rounded-xl text-sm font-semibold transition border ${
+          active ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300'
+        }">${cat[currentLang]}</button>`;
+      }).join('');
+    }
+
+    function selectCategory(id) {
+      currentCategory = id;
+      renderCategories();
+      renderCatalog();
+    }
+
+    function getCondBadge(cond) {
+      const map = {
+        new: { cls: 'bg-emerald-100 text-emerald-700', label: i18n[currentLang].condNew },
+        refurbished: { cls: 'bg-sky-100 text-sky-700', label: i18n[currentLang].condRefurb },
+        used: { cls: 'bg-amber-100 text-amber-800', label: i18n[currentLang].condUsed }
+      };
+      return map[cond];
+    }
+
+    function renderCatalog() {
+      const query = document.getElementById('search-input').value.trim().toLowerCase();
+      const cond = document.getElementById('condition-filter').value;
+      const grid = document.getElementById('catalog-grid');
+
+      const filtered = products.filter(p => {
+        const matchCat = currentCategory === 'all' || p.category === currentCategory;
+        const matchCond = cond === 'all' || p.condition === cond;
+        const text = (p.name[currentLang] + ' ' + p.specs[currentLang]).toLowerCase();
+        return matchCat && matchCond && text.includes(query);
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-500 bg-white rounded-2xl border border-slate-200">${i18n[currentLang].noProducts}</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const badge = getCondBadge(p.condition);
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between hover:shadow-md transition">
+            <div>
+              <div class="h-36 rounded-xl bg-slate-100 flex items-center justify-center text-5xl mb-4 relative">
+                <span>${p.icon}</span>
+                <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${badge.cls}">${badge.label}</span>
+              </div>
+              <h3 class="font-bold text-slate-900 text-base">${p.name[currentLang]}</h3>
+              <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">${p.specs[currentLang]}</p>
+              <div class="text-xs text-slate-400 mt-2">${i18n[currentLang].warranty}: ${p.warranty} ${i18n[currentLang].months}</div>
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+              <div class="text-xl font-extrabold text-slate-900">${formatUAH(p.price)}</div>
+              <button onclick="addToCart(${p.id})" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition">
+                ${i18n[currentLang].addToCart}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderServices() {
+      const grid = document.getElementById('services-grid');
+      grid.innerHTML = services.map(s => `
+        <div class="p-6 rounded-2xl border border-slate-200 bg-slate-50/70 flex flex-col justify-between hover:border-blue-300 transition">
+          <div>
+            <div class="text-3xl mb-3">${s.icon}</div>
+            <h3 class="font-bold text-slate-900 text-base">${s.title[currentLang]}</h3>
+            <p class="text-sm text-slate-600 mt-1.5">${s.desc[currentLang]}</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-200 flex items-center justify-between">
+            <div class="font-extrabold text-slate-900">${i18n[currentLang].fromPrice} ${formatUAH(s.price)}</div>
+            <button onclick="openRequestModal('service', '${s.title[currentLang]}')" class="text-xs font-semibold text-blue-600 hover:text-blue-800">
+              ${i18n[currentLang].orderService} →
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addToCart(id) {
+      const item = cart.find(c => c.id === id);
+      if (item) item.qty += 1;
+      else cart.push({ id, qty: 1 });
+      saveCart();
+      showToast(i18n[currentLang].cartAdded);
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(c => c.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(c => c.id !== id);
+      saveCart();
+    }
+
+    function saveCart() {
+      localStorage.setItem('ts_cart', JSON.stringify(cart));
+      renderCart();
+    }
+
+    function renderCart() {
+      const totalQty = cart.reduce((sum, c) => sum + c.qty, 0);
+      document.getElementById('cart-count').textContent = totalQty;
+      const itemsEl = document.getElementById('cart-items');
+      let totalSum = 0;
+
+      if (!cart.length) {
+        itemsEl.innerHTML = `<div class="text-center text-slate-400 py-12 text-sm">${i18n[currentLang].cartEmpty}</div>`;
+        document.getElementById('cart-total').textContent = formatUAH(0);
+        return;
+      }
+
+      itemsEl.innerHTML = cart.map(c => {
+        const p = products.find(pr => pr.id === c.id);
+        if (!p) return '';
+        const rowSum = p.price * c.qty;
+        totalSum += rowSum;
+        return `
+          <div class="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200">
+            <div class="min-w-0">
+              <div class="font-semibold text-sm text-slate-900 truncate">${p.name[currentLang]}</div>
+              <div class="text-xs text-slate-500">${formatUAH(p.price)}</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="changeQty(${p.id}, -1)" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-slate-700">−</button>
+              <span class="text-sm font-semibold w-5 text-center">${c.qty}</span>
+              <button onclick="changeQty(${p.id}, 1)" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-slate-700">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('cart-total').textContent = formatUAH(totalSum);
+    }
+
+    function toggleCart(open) {
+      document.getElementById('cart-drawer').classList.toggle('hidden', !open);
+    }
+
+    function checkoutCart() {
+      if (!cart.length) return;
+      toggleCart(false);
+      const totalText = document.getElementById('cart-total').textContent;
+      openRequestModal('checkout', `${i18n[currentLang].cartTotal} ${totalText}`);
+    }
+
+    function calcTradeIn() {
+      const baseMap = { laptop: 22000, pc: 18000, monitor: 9000, printer: 10500 };
+      const type = document.getElementById('ti-type').value;
+      const age = parseFloat(document.getElementById('ti-age').value);
+      const cond = parseFloat(document.getElementById('ti-cond').value);
+      const set = parseFloat(document.getElementById('ti-set').value);
+      const raw = baseMap[type] * age * cond * set;
+      const rounded = Math.max(500, Math.round(raw / 100) * 100);
+      document.getElementById('tradein-result').textContent = formatUAH(rounded);
+    }
+
+    function checkRepairStatus(e) {
+      e.preventDefault();
+      const code = document.getElementById('status-input').value.trim().toUpperCase();
+      const box = document.getElementById('status-result');
+      box.classList.remove('hidden');
+
+      const order = repairOrders[code];
+      if (!order) {
+        box.innerHTML = `<div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm">${i18n[currentLang].statusNotFound}</div>`;
+        return;
+      }
+
+      box.innerHTML = `
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 text-sm">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span class="font-mono font-bold text-slate-900">${code}</span>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold ${order.badge}">${order.status[currentLang]}</span>
+          </div>
+          <div><span class="text-slate-500">${i18n[currentLang].statusDevice}</span> <span class="font-semibold text-slate-900">${order.device[currentLang]}</span></div>
+          <div><span class="text-slate-500">${i18n[currentLang].statusPrice}</span> <span class="font-bold text-slate-900">${formatUAH(order.price)}</span></div>
+        </div>
+      `;
+    }
+
+    function openRequestModal(type, extra = '') {
+      const modal = document.getElementById('request-modal');
+      const titleMap = {
+        general: i18n[currentLang].modalGeneral,
+        repair: i18n[currentLang].modalRepair,
+        tradein: i18n[currentLang].modalTradein,
+        service: i18n[currentLang].modalService,
+        checkout: i18n[currentLang].modalCheckout
+      };
+      document.getElementById('modal-title').textContent = titleMap[type] || i18n[currentLang].modalGeneral;
+      document.getElementById('req-comment').value = extra ? extra : (type === 'tradein' ? `Trade-in: ${document.getElementById('tradein-result').textContent}` : '');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeRequestModal() {
+      const modal = document.getElementById('request-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitRequestForm(e) {
+      e.preventDefault();
+      closeRequestModal();
+      e.target.reset();
+      showToast(i18n[currentLang].toastSent);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3200);
+    }
+
+    // Init
+    setLanguage(currentLang);
+  </script>
+</body>
+</html>
